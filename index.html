@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Formulator v0.8.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部标题栏 -->
+        <header class="title-bar">
+            <div class="title-left">
+                <i class="fas fa-database logo-icon"></i>
+                <span class="app-name">Data Formulator</span>
+                <span class="version-badge">0.8.0</span>
+            </div>
+            <div class="title-center">
+                <span class="current-file">sales_analysis.df</span>
+            </div>
+            <div class="title-right">
+                <button class="icon-btn" title="设置"><i class="fas fa-cog"></i></button>
+                <button class="icon-btn" title="导出"><i class="fas fa-download"></i></button>
+                <button class="icon-btn" title="分享"><i class="fas fa-share-alt"></i></button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧边栏 -->
+            <aside class="sidebar">
+                <!-- Skills 面板 -->
+                <div class="sidebar-section skills-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-brain"></i>
+                            <span>Skills</span>
+                        </div>
+                        <button class="new-btn" title="添加文件"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="skills-folder-list">
+                        <!-- rules 文件夹 -->
+                        <div class="skill-folder expanded">
+                            <div class="folder-header">
+                                <i class="fas fa-chevron-down folder-toggle"></i>
+                                <i class="fas fa-folder-open folder-icon"></i>
+                                <span class="folder-name">rules</span>
+                                <button class="folder-edit-btn" title="编辑文件夹"><i class="fas fa-edit"></i></button>
+                            </div>
+                            <div class="folder-content">
+                                <div class="skill-file-item active">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">analysis-rules.md</span>
+                                </div>
+                                <div class="skill-file-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">attention-notes.md</span>
+                                </div>
+                                <div class="skill-file-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">data-quality.md</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- skills 文件夹 -->
+                        <div class="skill-folder">
+                            <div class="folder-header">
+                                <i class="fas fa-chevron-right folder-toggle"></i>
+                                <i class="fas fa-folder folder-icon"></i>
+                                <span class="folder-name">skills</span>
+                                <button class="folder-edit-btn" title="编辑文件夹"><i class="fas fa-edit"></i></button>
+                            </div>
+                            <div class="folder-content" style="display: none;">
+                                <div class="skill-file-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">weekly-report.md</span>
+                                </div>
+                                <div class="skill-file-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">trend-analysis.md</span>
+                                </div>
+                                <div class="skill-file-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="skill-file-name">data-cleaning.md</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据源面板 -->
+                <div class="sidebar-section datasources-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-server"></i>
+                            <span>数据源</span>
+                        </div>
+                        <button class="new-btn" title="添加数据源"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="datasource-list">
+                        <div class="datasource-item expanded">
+                            <div class="datasource-header">
+                                <div class="datasource-header-left">
+                                    <i class="fas fa-chevron-right toggle-icon"></i>
+                                    <i class="fas fa-database"></i>
+                                    <span class="datasource-name">销售数据库</span>
+                                </div>
+                                <button class="datasource-edit-btn" data-datasource="销售数据库" title="编辑元数据"><i class="fas fa-edit"></i></button>
+                            </div>
+                            <div class="table-list">
+                                <div class="table-item active">
+                                    <i class="fas fa-table"></i>
+                                    <span>sales_2024</span>
+                                    <span class="record-count">12.5k 行</span>
+                                </div>
+                                <div class="table-item">
+                                    <i class="fas fa-table"></i>
+                                    <span>products</span>
+                                    <span class="record-count">856 行</span>
+                                </div>
+                                <div class="table-item">
+                                    <i class="fas fa-table"></i>
+                                    <span>customers</span>
+                                    <span class="record-count">3.2k 行</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="datasource-item">
+                            <div class="datasource-header">
+                                <div class="datasource-header-left">
+                                    <i class="fas fa-chevron-right toggle-icon"></i>
+                                    <i class="fas fa-cloud"></i>
+                                    <span class="datasource-name">云端数据</span>
+                                </div>
+                                <button class="datasource-edit-btn" data-datasource="云端数据" title="编辑元数据"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                        <div class="datasource-item">
+                            <div class="datasource-header">
+                                <div class="datasource-header-left">
+                                    <i class="fas fa-chevron-right toggle-icon"></i>
+                                    <i class="fas fa-file-csv"></i>
+                                    <span class="datasource-name">CSV文件</span>
+                                </div>
+                                <button class="datasource-edit-btn" data-datasource="CSV文件" title="编辑元数据"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对话记录面板 -->
+                <div class="sidebar-section conversations-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-comments"></i>
+                            <span>对话历史</span>
+                        </div>
+                        <button class="new-btn" title="新建对话"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="conversation-list">
+                        <div class="conversation-item active">
+                            <i class="fas fa-comment-dots"></i>
+                            <div class="conversation-info">
+                                <span class="conversation-title">销售数据分析</span>
+                                <span class="conversation-time">今天 14:30</span>
+                            </div>
+                        </div>
+                        <div class="conversation-item">
+                            <i class="fas fa-file-word"></i>
+                            <div class="conversation-info">
+                                <span class="conversation-title">ERP应收查询报表</span>
+                                <span class="conversation-time">上周</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中间主区域 -->
+            <div class="center-area">
+                <!-- AI对话区域 - 左右布局 -->
+                <div class="chat-area-split">
+                    <!-- 左侧：对话记录 -->
+                    <div class="chat-messages-panel">
+                        <div class="chat-header">
+                            <div class="chat-title">
+                                <i class="fas fa-robot"></i>
+                                <span id="current-chat-title">AI 数据助手 - 销售数据分析</span>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="action-btn" title="清空对话"><i class="fas fa-trash"></i></button>
+                                <button class="action-btn" title="导出对话"><i class="fas fa-save"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- 对话内容容器 -->
+                        <div class="chat-messages" id="chat-sales-analysis">
+                        <!-- 欢迎消息 -->
+                        <div class="message system">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:30</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>你好！我是你的数据助手。我可以帮助你：</p>
+                                    <ul>
+                                        <li>分析数据并生成可视化图表</li>
+                                        <li>创建数据转换和清洗流程</li>
+                                        <li>生成数据报告和洞察</li>
+                                    </ul>
+                                    <p>请从左侧选择一个数据表，或告诉我你想分析什么数据。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户消息 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:31</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>帮我分析一下 sales_2024 表中的月度销售趋势</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复消息 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:31</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>我来帮你分析 sales_2024 表的月度销售趋势。让我先查看数据结构，然后生成可视化图表。</p>
+                                    
+                                    <!-- 数据处理步骤 -->
+                                    <div class="processing-steps">
+                                        <div class="step completed">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>读取 sales_2024 表 (12,500 行)</span>
+                                        </div>
+                                        <div class="step completed">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>按月份聚合销售额</span>
+                                        </div>
+                                        <div class="step completed">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>生成趋势图表</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 生成的图表 -->
+                                    <div class="generated-chart">
+                                        <div class="chart-header">
+                                            <span class="chart-title">2024年月度销售趋势</span>
+                                            <div class="chart-actions">
+                                                <button class="chart-action-btn" title="编辑图表"><i class="fas fa-edit"></i></button>
+                                                <button class="chart-action-btn" title="下载图表"><i class="fas fa-download"></i></button>
+                                                <button class="chart-action-btn" title="添加到仪表盘"><i class="fas fa-th-large"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="chart-container">
+                                            <canvas id="trendChart"></canvas>
+                                        </div>
+                                        <div class="chart-insights">
+                                            <div class="insight-item">
+                                                <i class="fas fa-arrow-up trend-up"></i>
+                                                <span>3月销售额最高，达到 ¥2.8M</span>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-arrow-down trend-down"></i>
+                                                <span>7月销售额下降 15%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户追问 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:35</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>能按产品类别展示销售额分布吗？</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复 - 饼图 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:35</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>好的，我来按产品类别展示销售额分布。</p>
+                                    
+                                    <div class="generated-chart">
+                                        <div class="chart-header">
+                                            <span class="chart-title">产品类别销售额分布</span>
+                                            <div class="chart-actions">
+                                                <button class="chart-action-btn active" title="编辑图表"><i class="fas fa-edit"></i></button>
+                                                <button class="chart-action-btn" title="下载图表"><i class="fas fa-download"></i></button>
+                                                <button class="chart-action-btn" title="添加到仪表盘"><i class="fas fa-th-large"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="chart-with-editor">
+                                            <div class="chart-container compact">
+                                                <canvas id="categoryChart"></canvas>
+                                            </div>
+                                            <!-- 图表属性编辑器 -->
+                                            <div class="chart-editor">
+                                                <div class="editor-header">
+                                                    <i class="fas fa-sliders-h"></i>
+                                                    <span>图表属性</span>
+                                                </div>
+                                                <div class="editor-section">
+                                                    <label>图表类型</label>
+                                                    <div class="chart-type-options">
+                                                        <button class="type-btn active" title="饼图"><i class="fas fa-chart-pie"></i></button>
+                                                        <button class="type-btn" title="柱状图"><i class="fas fa-chart-bar"></i></button>
+                                                        <button class="type-btn" title="环形图"><i class="fas fa-circle-notch"></i></button>
+                                                        <button class="type-btn" title="树状图"><i class="fas fa-sitemap"></i></button>
+                                                    </div>
+                                                </div>
+                                                <div class="editor-section">
+                                                    <label>颜色主题</label>
+                                                    <div class="color-themes">
+                                                        <div class="theme-option active" style="background: linear-gradient(90deg, #667eea, #764ba2, #f093fb)"></div>
+                                                        <div class="theme-option" style="background: linear-gradient(90deg, #11998e, #38ef7d)"></div>
+                                                        <div class="theme-option" style="background: linear-gradient(90deg, #fc4a1a, #f7b733)"></div>
+                                                        <div class="theme-option" style="background: linear-gradient(90deg, #2193b0, #6dd5ed)"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="editor-section">
+                                                    <label>数据标签</label>
+                                                    <div class="toggle-option">
+                                                        <span>显示数值</span>
+                                                        <label class="switch">
+                                                            <input type="checkbox" checked>
+                                                            <span class="slider"></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="toggle-option">
+                                                        <span>显示百分比</span>
+                                                        <label class="switch">
+                                                            <input type="checkbox" checked>
+                                                            <span class="slider"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="editor-section">
+                                                    <label>排序方式</label>
+                                                    <select class="editor-select">
+                                                        <option>按销售额降序</option>
+                                                        <option>按销售额升序</option>
+                                                        <option>按类别名称</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户请求生成报告 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:38</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>帮我生成一份Q3季度销售分析报告，包含关键发现和建议</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复 - 带推理过程和报告 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:38</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>我来为您生成Q3季度销售分析报告。让我逐步分析数据...</p>
+                                    
+                                    <!-- 推理过程 -->
+                                    <div class="reasoning-process">
+                                        <div class="reasoning-header">
+                                            <i class="fas fa-brain"></i>
+                                            <span>思考过程</span>
+                                        </div>
+                                        <div class="reasoning-steps">
+                                            <div class="reasoning-step">
+                                                <span class="step-num">1</span>
+                                                <span class="step-text">筛选Q3季度数据（7-9月）</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">2</span>
+                                                <span class="step-text">计算季度总销售额：¥8.2M，同比增长 23%</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">3</span>
+                                                <span class="step-text">分析品类表现：电子产品增长最快 (+45%)</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">4</span>
+                                                <span class="step-text">识别问题区域：家居用品下滑 8%</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">5</span>
+                                                <span class="step-text">生成改进建议和行动计划</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 生成的报告 -->
+                                    <div class="generated-report">
+                                        <div class="report-header">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>2024年Q3季度销售分析报告</span>
+                                            <button class="copy-btn" title="复制报告"><i class="fas fa-copy"></i> 复制</button>
+                                        </div>
+                                        <div class="report-content">
+                                            <div class="report-section">
+                                                <h4>📊 核心数据概览</h4>
+                                                <ul>
+                                                    <li>季度总销售额：<strong>¥8,240,000</strong>（同比 +23%）</li>
+                                                    <li>订单总量：<strong>15,680</strong> 单（同比 +18%）</li>
+                                                    <li>平均客单价：<strong>¥525</strong>（同比 +4.2%）</li>
+                                                    <li>新客户占比：<strong>32%</strong></li>
+                                                </ul>
+                                            </div>
+                                            <div class="report-section">
+                                                <h4>🎯 关键发现</h4>
+                                                <ul>
+                                                    <li><strong>增长亮点：</strong>电子产品类目表现突出，销售额同比增长 45%，主要得益于新品发布和促销活动</li>
+                                                    <li><strong>需关注：</strong>家居用品类目下滑 8%，主要受季节性因素和库存不足影响</li>
+                                                    <li><strong>渠道分析：</strong>线上渠道贡献 68% 销售额，移动端转化率提升至 4.2%</li>
+                                                </ul>
+                                            </div>
+                                            <div class="report-section">
+                                                <h4>💡 行动建议</h4>
+                                                <ol>
+                                                    <li><strong>加大电子产品推广：</strong>延续Q3成功策略，增加广告投放预算 20%</li>
+                                                    <li><strong>优化家居品类：</strong>补充库存，推出秋季新品，预计可挽回 5% 下滑</li>
+                                                    <li><strong>会员营销：</strong>针对高价值客户推出专属优惠，提升复购率</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户请求SQL查询 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:42</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>帮我写一个SQL查询，找出近30天销售额TOP10的客户</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复 - 带推理过程和代码 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:42</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>我来帮您编写这个SQL查询。让我分析一下需求...</p>
+                                    
+                                    <!-- 推理过程 -->
+                                    <div class="reasoning-process">
+                                        <div class="reasoning-header">
+                                            <i class="fas fa-brain"></i>
+                                            <span>思考过程</span>
+                                        </div>
+                                        <div class="reasoning-steps">
+                                            <div class="reasoning-step">
+                                                <span class="step-num">1</span>
+                                                <span class="step-text">确定数据源：sales_2024 表包含 customer_id 和 total_amount</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">2</span>
+                                                <span class="step-text">筛选条件：date >= CURRENT_DATE - 30</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">3</span>
+                                                <span class="step-text">按 customer_id 分组，SUM(total_amount) 计算总销售额</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">4</span>
+                                                <span class="step-text">ORDER BY 总销售额 DESC，LIMIT 10</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 生成的SQL代码 -->
+                                    <div class="generated-code">
+                                        <div class="code-header">
+                                            <i class="fas fa-code"></i>
+                                            <span>SQL 查询</span>
+                                            <button class="copy-btn" title="复制代码"><i class="fas fa-copy"></i> 复制</button>
+                                        </div>
+                                        <div class="code-content">
+                                            <pre><code>SELECT 
+    customer_id,
+    COUNT(*) as order_count,
+    SUM(total_amount) as total_sales,
+    AVG(total_amount) as avg_order_value,
+    MAX(date) as last_order_date
+FROM sales_2024
+WHERE date >= DATE('now', '-30 days')
+GROUP BY customer_id
+ORDER BY total_sales DESC
+LIMIT 10;</code></pre>
+                                        </div>
+                                    </div>
+
+                                    <!-- 查询结果预览 -->
+                                    <div class="query-result-preview">
+                                        <div class="result-header">
+                                            <i class="fas fa-table"></i>
+                                            <span>查询结果预览（前5条）</span>
+                                        </div>
+                                        <div class="result-table">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>customer_id</th>
+                                                        <th>order_count</th>
+                                                        <th>total_sales</th>
+                                                        <th>avg_order_value</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>CUST_12847</td>
+                                                        <td>12</td>
+                                                        <td>¥45,280</td>
+                                                        <td>¥3,773</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>CUST_95231</td>
+                                                        <td>8</td>
+                                                        <td>¥38,650</td>
+                                                        <td>¥4,831</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>CUST_45692</td>
+                                                        <td>15</td>
+                                                        <td>¥36,120</td>
+                                                        <td>¥2,408</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>CUST_78234</td>
+                                                        <td>6</td>
+                                                        <td>¥32,890</td>
+                                                        <td>¥5,482</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>CUST_34156</td>
+                                                        <td>10</td>
+                                                        <td>¥29,450</td>
+                                                        <td>¥2,945</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户请求数据清洗建议 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:45</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>帮我检查 sales_2024 表的数据质量，列出所有问题和修复建议</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复 - 数据质量检查报告 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:45</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>正在对 sales_2024 表进行全面的数据质量检查...</p>
+                                    
+                                    <!-- 推理过程 -->
+                                    <div class="reasoning-process">
+                                        <div class="reasoning-header">
+                                            <i class="fas fa-brain"></i>
+                                            <span>检查过程</span>
+                                        </div>
+                                        <div class="reasoning-steps">
+                                            <div class="reasoning-step">
+                                                <span class="step-num">1</span>
+                                                <span class="step-text">完整性检查：扫描所有字段的空值情况</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">2</span>
+                                                <span class="step-text">有效性检查：验证日期范围、金额正负、ID格式</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">3</span>
+                                                <span class="step-text">一致性检查：查找重复记录和异常值</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">4</span>
+                                                <span class="step-text">生成修复脚本和优化建议</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 数据质量报告 -->
+                                    <div class="generated-report">
+                                        <div class="report-header">
+                                            <i class="fas fa-clipboard-check"></i>
+                                            <span>数据质量检查报告 - sales_2024</span>
+                                            <button class="copy-btn" title="复制报告"><i class="fas fa-copy"></i> 复制</button>
+                                        </div>
+                                        <div class="report-content">
+                                            <div class="quality-summary">
+                                                <div class="quality-score">
+                                                    <span class="score-label">数据质量评分</span>
+                                                    <span class="score-value good">87/100</span>
+                                                </div>
+                                                <div class="quality-stats">
+                                                    <div class="stat-item">
+                                                        <span class="stat-num error">3</span>
+                                                        <span class="stat-label">严重问题</span>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <span class="stat-num warning">12</span>
+                                                        <span class="stat-label">警告</span>
+                                                    </div>
+                                                    <div class="stat-item">
+                                                        <span class="stat-num info">5</span>
+                                                        <span class="stat-label">建议</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="report-section">
+                                                <h4>🚨 严重问题（需立即修复）</h4>
+                                                <div class="issue-list">
+                                                    <div class="issue-item error">
+                                                        <i class="fas fa-times-circle"></i>
+                                                        <div class="issue-content">
+                                                            <span class="issue-title">缺失客户ID</span>
+                                                            <span class="issue-detail">发现 23 条记录 customer_id 为空，占比 0.18%</span>
+                                                            <code class="fix-code">UPDATE sales_2024 SET customer_id = 'UNKNOWN' WHERE customer_id IS NULL;</code>
+                                                        </div>
+                                                    </div>
+                                                    <div class="issue-item error">
+                                                        <i class="fas fa-times-circle"></i>
+                                                        <div class="issue-content">
+                                                            <span class="issue-title">异常销售金额</span>
+                                                            <span class="issue-detail">发现 5 条记录 total_amount 为负数</span>
+                                                            <code class="fix-code">DELETE FROM sales_2024 WHERE total_amount < 0;</code>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="report-section">
+                                                <h4>⚠️ 警告（建议优化）</h4>
+                                                <ul>
+                                                    <li>日期字段包含未来日期（2025年）共 8 条记录</li>
+                                                    <li>product_name 存在前后空格，建议统一清理</li>
+                                                    <li>region 字段有 3 种不同写法（"华北"/"华北地区"/"华北区"）</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- ERP 应收查询报表对话（默认隐藏） -->
+                    <div class="chat-messages" id="chat-erp-report" style="display: none;">
+                        <!-- 欢迎消息 -->
+                        <div class="message system">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:45</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>你好！我可以帮您生成 ERP 应收查询报表。请提供以下信息：</p>
+                                    <ul>
+                                        <li>查询主体（公司名称）</li>
+                                        <li>订单节点类型</li>
+                                        <li>服务商信息</li>
+                                        <li>时间范围</li>
+                                    </ul>
+                                    <p>我会生成完整的 Word 格式报表供您下载。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用户请求 ERP 应收查询报表 -->
+                        <div class="message user">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">你</span>
+                                    <span class="message-time">14:48</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>帮我生成好采云 ERP 应收查询报表，主体是北京扬帆耐力贸易有限公司，需要查询委外订单和厂家直发的未收款数据，服务商是智通仁和厂家账户，拆单时间从2019年开始。最后要导出成 Word 格式。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI回复 - ERP 报表生成 -->
+                        <div class="message ai">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">AI 助手</span>
+                                    <span class="message-time">14:48</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>我来帮您生成好采云 ERP 应收查询报表。让我按照您的要求逐步查询数据...</p>
+                                    
+                                    <!-- 推理过程 -->
+                                    <div class="reasoning-process">
+                                        <div class="reasoning-header">
+                                            <i class="fas fa-brain"></i>
+                                            <span>查询过程</span>
+                                        </div>
+                                        <div class="reasoning-steps">
+                                            <div class="reasoning-step">
+                                                <span class="step-num">1</span>
+                                                <span class="step-text">连接好采云 ERP 数据库，定位应收模块</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">2</span>
+                                                <span class="step-text">筛选主体：北京扬帆耐力贸易有限公司</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">3</span>
+                                                <span class="step-text">筛选订单节点：委外订单 + 厂家直发</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">4</span>
+                                                <span class="step-text">筛选条件：未收款 + 智通仁和厂家账户 + 拆单时间 2019-01-01 至今</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">5</span>
+                                                <span class="step-text">按订单来源分类统计：京东/国铁/政采/其他</span>
+                                            </div>
+                                            <div class="reasoning-step">
+                                                <span class="step-num">6</span>
+                                                <span class="step-text">生成 Word 格式报表文档</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 查询结果统计 -->
+                                    <div class="query-result-preview">
+                                        <div class="result-header">
+                                            <i class="fas fa-calculator"></i>
+                                            <span>查询结果统计</span>
+                                        </div>
+                                        <div class="result-stats">
+                                            <div class="stat-row">
+                                                <span class="stat-label">总记录数</span>
+                                                <span class="stat-value">1,247 笔</span>
+                                            </div>
+                                            <div class="stat-row highlight">
+                                                <span class="stat-label">销售金额总计</span>
+                                                <span class="stat-value">¥3,856,420.00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 生成的 Word 报表 -->
+                                    <div class="generated-report">
+                                        <div class="report-header">
+                                            <div>
+                                                <i class="fas fa-file-word"></i>
+                                                <span>好采云 ERP 统计查询方案 - 应收查询（未收款）</span>
+                                            </div>
+                                            <div class="report-actions">
+                                                <button class="copy-btn" title="复制内容"><i class="fas fa-copy"></i> 复制</button>
+                                                <button class="copy-btn primary" title="下载Word"><i class="fas fa-download"></i> 下载 Word</button>
+                                            </div>
+                                        </div>
+                                        <div class="report-content">
+                                            <div class="report-section">
+                                                <h4>📋 查询主体信息</h4>
+                                                <div class="info-grid">
+                                                    <div class="info-item">
+                                                        <span class="info-label">主体</span>
+                                                        <span class="info-value">北京扬帆耐力贸易有限公司</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">订单节点</span>
+                                                        <span class="info-value">委外订单 + 厂家直发</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">订单状态</span>
+                                                        <span class="info-value">未收款</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">服务商</span>
+                                                        <span class="info-value">智通仁和厂家账户</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">拆单时间</span>
+                                                        <span class="info-value">2019-01-01 至 2024-03-27</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="report-section">
+                                                <h4>📊 统计汇总</h4>
+                                                <div class="summary-box">
+                                                    <div class="summary-item">
+                                                        <span class="summary-label">总记录数</span>
+                                                        <span class="summary-number">1,247</span>
+                                                        <span class="summary-unit">笔</span>
+                                                    </div>
+                                                    <div class="summary-item highlight">
+                                                        <span class="summary-label">销售金额总计</span>
+                                                        <span class="summary-number">3,856,420.00</span>
+                                                        <span class="summary-unit">元</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="report-section">
+                                                <h4>📈 按订单来源分类汇总</h4>
+                                                <div class="channel-stats">
+                                                    <div class="channel-item">
+                                                        <div class="channel-header">
+                                                            <i class="fas fa-shopping-cart"></i>
+                                                            <span class="channel-name">京东渠道</span>
+                                                        </div>
+                                                        <div class="channel-data">
+                                                            <span class="channel-count">586 笔</span>
+                                                            <span class="channel-amount">¥1,825,600.00</span>
+                                                        </div>
+                                                        <div class="channel-bar">
+                                                            <div class="channel-progress" style="width: 47%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="channel-item">
+                                                        <div class="channel-header">
+                                                            <i class="fas fa-train"></i>
+                                                            <span class="channel-name">国铁渠道</span>
+                                                        </div>
+                                                        <div class="channel-data">
+                                                            <span class="channel-count">342 笔</span>
+                                                            <span class="channel-amount">¥1,128,450.00</span>
+                                                        </div>
+                                                        <div class="channel-bar">
+                                                            <div class="channel-progress" style="width: 29%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="channel-item">
+                                                        <div class="channel-header">
+                                                            <i class="fas fa-landmark"></i>
+                                                            <span class="channel-name">政采渠道</span>
+                                                        </div>
+                                                        <div class="channel-data">
+                                                            <span class="channel-count">218 笔</span>
+                                                            <span class="channel-amount">¥678,920.00</span>
+                                                        </div>
+                                                        <div class="channel-bar">
+                                                            <div class="channel-progress" style="width: 18%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="channel-item">
+                                                        <div class="channel-header">
+                                                            <i class="fas fa-ellipsis-h"></i>
+                                                            <span class="channel-name">其他渠道</span>
+                                                        </div>
+                                                        <div class="channel-data">
+                                                            <span class="channel-count">101 笔</span>
+                                                            <span class="channel-amount">¥223,450.00</span>
+                                                        </div>
+                                                        <div class="channel-bar">
+                                                            <div class="channel-progress" style="width: 6%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="report-section">
+                                                <h4>📝 报表说明</h4>
+                                                <ul>
+                                                    <li>本报表统计的是<strong>未收款</strong>订单数据</li>
+                                                    <li>数据范围：2019年1月1日至2024年3月27日</li>
+                                                    <li>仅包含服务商为<strong>智通仁和厂家账户</strong>的订单</li>
+                                                    <li>订单节点包含：委外订单、厂家直发</li>
+                                                    <li>数据更新时间：2024-03-27 14:48:32</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- 右侧：输入区域 -->
+                    <div class="chat-input-panel">
+                        <div class="input-panel-header">
+                            <div class="input-title">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>对话输入</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 分析模板选择器 -->
+                        <div class="template-selector collapsed">
+                            <div class="template-selector-header" onclick="toggleTemplateSelector()">
+                                <div class="header-left">
+                                    <i class="fas fa-magic"></i>
+                                    <span>分析模板</span>
+                                    <span class="template-count">8个模板</span>
+                                </div>
+                                <button class="toggle-btn" title="展开/折叠">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-chip" data-template="daily-summary">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span>每日数据汇总</span>
+                                </div>
+                                <div class="template-chip" data-template="weekly-report">
+                                    <i class="fas fa-calendar-week"></i>
+                                    <span>周度销售报告</span>
+                                </div>
+                                <div class="template-chip" data-template="monthly-analysis">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>月度趋势分析</span>
+                                </div>
+                                <div class="template-chip" data-template="top-products">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>热销产品排行</span>
+                                </div>
+                                <div class="template-chip" data-template="customer-analysis">
+                                    <i class="fas fa-users"></i>
+                                    <span>客户行为分析</span>
+                                </div>
+                                <div class="template-chip" data-template="inventory-check">
+                                    <i class="fas fa-boxes"></i>
+                                    <span>库存盘点查询</span>
+                                </div>
+                                <div class="template-chip" data-template="receivable-query">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                    <span>应收款查询</span>
+                                </div>
+                                <div class="template-chip" data-template="data-quality">
+                                    <i class="fas fa-check-double"></i>
+                                    <span>数据质量检查</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <div class="input-toolbar">
+                                <button class="toolbar-btn" title="上传文件"><i class="fas fa-paperclip"></i></button>
+                                <button class="toolbar-btn" title="选择数据表"><i class="fas fa-table"></i></button>
+                                <button class="toolbar-btn" title="代码"><i class="fas fa-code"></i></button>
+                            </div>
+                            <div class="input-box">
+                                <textarea placeholder="输入你的问题或指令..." rows="3"></textarea>
+                                <div class="input-box-footer">
+                                    <div class="input-box-left">
+                                        <button class="ai-suggest-btn" title="AI建议"><i class="fas fa-lightbulb"></i></button>
+                                        <span class="input-hint">Enter 发送 · Shift+Enter 换行</span>
+                                    </div>
+                                    <button class="send-btn" title="发送"><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部面板 - 数据表格 -->
+                <div class="bottom-panel">
+                    <div class="panel-tabs">
+                        <button class="panel-tab active" data-panel="data-table">
+                            <i class="fas fa-table"></i>
+                            <span>数据预览</span>
+                            <span class="tab-badge">sales_2024</span>
+                        </button>
+                        <button class="panel-tab" data-panel="charts">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>图表列表</span>
+                            <span class="tab-badge">2</span>
+                        </button>
+                        <button class="panel-tab" data-panel="logs">
+                            <i class="fas fa-terminal"></i>
+                            <span>执行日志</span>
+                        </button>
+                        <div class="panel-actions">
+                            <button class="panel-action-btn" title="最大化"><i class="fas fa-expand"></i></button>
+                            <button class="panel-action-btn" title="关闭面板"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <!-- 数据表格 -->
+                        <div class="data-table-panel active" id="data-table-panel">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-number">#</th>
+                                            <th>id <i class="fas fa-sort"></i></th>
+                                            <th>date <i class="fas fa-sort"></i></th>
+                                            <th>product_name <i class="fas fa-sort"></i></th>
+                                            <th>category <i class="fas fa-sort"></i></th>
+                                            <th>quantity <i class="fas fa-sort"></i></th>
+                                            <th>unit_price <i class="fas fa-sort"></i></th>
+                                            <th>total_amount <i class="fas fa-sort"></i></th>
+                                            <th>customer_id <i class="fas fa-sort"></i></th>
+                                            <th>region <i class="fas fa-sort"></i></th>
+                                            <th>sales_rep <i class="fas fa-sort"></i></th>
+                                            <th>status <i class="fas fa-sort"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-number">1</td>
+                                            <td>10001</td>
+                                            <td>2024-01-15</td>
+                                            <td>笔记本电脑 Pro</td>
+                                            <td>电子产品</td>
+                                            <td>2</td>
+                                            <td>¥8,999</td>
+                                            <td>¥17,998</td>
+                                            <td>C-4521</td>
+                                            <td>华东</td>
+                                            <td>张伟</td>
+                                            <td><span class="status-badge completed">已完成</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">2</td>
+                                            <td>10002</td>
+                                            <td>2024-01-16</td>
+                                            <td>无线鼠标</td>
+                                            <td>配件</td>
+                                            <td>10</td>
+                                            <td>¥129</td>
+                                            <td>¥1,290</td>
+                                            <td>C-3892</td>
+                                            <td>华北</td>
+                                            <td>李娜</td>
+                                            <td><span class="status-badge completed">已完成</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">3</td>
+                                            <td>10003</td>
+                                            <td>2024-01-16</td>
+                                            <td>机械键盘</td>
+                                            <td>配件</td>
+                                            <td>5</td>
+                                            <td>¥599</td>
+                                            <td>¥2,995</td>
+                                            <td>C-4521</td>
+                                            <td>华东</td>
+                                            <td>张伟</td>
+                                            <td><span class="status-badge pending">处理中</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">4</td>
+                                            <td>10004</td>
+                                            <td>2024-01-17</td>
+                                            <td>显示器 27寸</td>
+                                            <td>电子产品</td>
+                                            <td>3</td>
+                                            <td>¥2,499</td>
+                                            <td>¥7,497</td>
+                                            <td>C-7823</td>
+                                            <td>华南</td>
+                                            <td>王强</td>
+                                            <td><span class="status-badge completed">已完成</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">5</td>
+                                            <td>10005</td>
+                                            <td>2024-01-18</td>
+                                            <td>USB-C 扩展坞</td>
+                                            <td>配件</td>
+                                            <td>8</td>
+                                            <td>¥399</td>
+                                            <td>¥3,192</td>
+                                            <td>C-2341</td>
+                                            <td>西南</td>
+                                            <td>刘芳</td>
+                                            <td><span class="status-badge completed">已完成</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">6</td>
+                                            <td>10006</td>
+                                            <td>2024-01-19</td>
+                                            <td>平板电脑 Air</td>
+                                            <td>电子产品</td>
+                                            <td>4</td>
+                                            <td>¥4,999</td>
+                                            <td>¥19,996</td>
+                                            <td>C-5621</td>
+                                            <td>华东</td>
+                                            <td>张伟</td>
+                                            <td><span class="status-badge cancelled">已取消</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">7</td>
+                                            <td>10007</td>
+                                            <td>2024-01-20</td>
+                                            <td>降噪耳机</td>
+                                            <td>音频</td>
+                                            <td>6</td>
+                                            <td>¥1,299</td>
+                                            <td>¥7,794</td>
+                                            <td>C-8921</td>
+                                            <td>华北</td>
+                                            <td>李娜</td>
+                                            <td><span class="status-badge completed">已完成</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-number">8</td>
+                                            <td>10008</td>
+                                            <td>2024-01-21</td>
+                                            <td>智能手表</td>
+                                            <td>穿戴设备</td>
+                                            <td>3</td>
+                                            <td>¥2,199</td>
+                                            <td>¥6,597</td>
+                                            <td>C-3421</td>
+                                            <td>华南</td>
+                                            <td>王强</td>
+                                            <td><span class="status-badge pending">处理中</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-footer">
+                                <div class="table-info">
+                                    <span class="record-info">显示 1-50 行，共 12,500 行</span>
+                                    <span class="column-info">12 列</span>
+                                </div>
+                                <div class="table-actions">
+                                    <button class="table-btn"><i class="fas fa-filter"></i> 筛选</button>
+                                    <button class="table-btn"><i class="fas fa-sort"></i> 排序</button>
+                                    <button class="table-btn"><i class="fas fa-search"></i> 搜索</button>
+                                    <button class="table-btn"><i class="fas fa-download"></i> 导出</button>
+                                </div>
+                                <div class="table-pagination">
+                                    <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                                    <span class="page-info">第 1 页 / 250 页</span>
+                                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 图表列表 -->
+                        <div class="charts-panel" id="charts-panel">
+                            <div class="charts-grid">
+                                <div class="chart-card">
+                                    <div class="chart-preview">
+                                        <canvas id="miniChart1"></canvas>
+                                    </div>
+                                    <div class="chart-info">
+                                        <span class="chart-name">2024年月度销售趋势</span>
+                                        <span class="chart-type">折线图</span>
+                                    </div>
+                                    <div class="chart-card-actions">
+                                        <button title="编辑"><i class="fas fa-edit"></i></button>
+                                        <button title="删除"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="chart-card">
+                                    <div class="chart-preview">
+                                        <canvas id="miniChart2"></canvas>
+                                    </div>
+                                    <div class="chart-info">
+                                        <span class="chart-name">产品类别销售额分布</span>
+                                        <span class="chart-type">饼图</span>
+                                    </div>
+                                    <div class="chart-card-actions">
+                                        <button title="编辑"><i class="fas fa-edit"></i></button>
+                                        <button title="删除"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 执行日志 -->
+                        <div class="logs-panel" id="logs-panel">
+                            <div class="log-container">
+                                <div class="log-entry info">
+                                    <span class="log-time">14:30:15</span>
+                                    <span class="log-level">[INFO]</span>
+                                    <span class="log-message">连接到数据源: 销售数据库</span>
+                                </div>
+                                <div class="log-entry success">
+                                    <span class="log-time">14:30:16</span>
+                                    <span class="log-level">[SUCCESS]</span>
+                                    <span class="log-message">成功读取表 sales_2024, 共 12,500 行</span>
+                                </div>
+                                <div class="log-entry info">
+                                    <span class="log-time">14:31:02</span>
+                                    <span class="log-level">[INFO]</span>
+                                    <span class="log-message">执行查询: SELECT * FROM sales_2024 WHERE date >= '2024-01-01'</span>
+                                </div>
+                                <div class="log-entry success">
+                                    <span class="log-time">14:31:03</span>
+                                    <span class="log-level">[SUCCESS]</span>
+                                    <span class="log-message">生成图表: 2024年月度销售趋势</span>
+                                </div>
+                                <div class="log-entry info">
+                                    <span class="log-time">14:35:22</span>
+                                    <span class="log-level">[INFO]</span>
+                                    <span class="log-message">按 category 字段分组聚合</span>
+                                </div>
+                                <div class="log-entry success">
+                                    <span class="log-time">14:35:24</span>
+                                    <span class="log-level">[SUCCESS]</span>
+                                    <span class="log-message">生成图表: 产品类别销售额分布</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 元数据编辑弹出框 -->
+    <div class="modal-overlay" id="metadata-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-database"></i>
+                    <span>编辑元数据 - <span id="modal-datasource-name">销售数据库</span></span>
+                </div>
+                <button class="modal-close" id="modal-close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <!-- 数据源描述 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-info-circle"></i>
+                        数据源描述
+                    </label>
+                    <textarea class="metadata-textarea" id="datasource-description" placeholder="描述这个数据源的内容、用途和背景信息..."></textarea>
+                    <div class="ai-generate-hint">
+                        <i class="fas fa-magic"></i>
+                        <span>AI 可以根据数据内容自动生成描述</span>
+                    </div>
+                </div>
+
+                <!-- 数据表列表 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-table"></i>
+                        数据表信息
+                    </label>
+                    <div class="metadata-tables">
+                        <div class="metadata-table-item active" data-table="sales_2024">
+                            <div class="table-header-row">
+                                <span class="table-name">sales_2024</span>
+                                <span class="table-badge">12.5k 行</span>
+                            </div>
+                            <textarea class="table-description" placeholder="描述这个表的内容和用途..."></textarea>
+                        </div>
+                        <div class="metadata-table-item" data-table="products">
+                            <div class="table-header-row">
+                                <span class="table-name">products</span>
+                                <span class="table-badge">856 行</span>
+                            </div>
+                            <textarea class="table-description" placeholder="描述这个表的内容和用途..."></textarea>
+                        </div>
+                        <div class="metadata-table-item" data-table="customers">
+                            <div class="table-header-row">
+                                <span class="table-name">customers</span>
+                                <span class="table-badge">3.2k 行</span>
+                            </div>
+                            <textarea class="table-description" placeholder="描述这个表的内容和用途..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 字段信息 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-columns"></i>
+                        字段定义 - <span id="current-table-name">sales_2024</span>
+                    </label>
+                    <div class="metadata-fields">
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">id</span>
+                                <span class="field-type">INTEGER</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="销售记录唯一标识符">
+                        </div>
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">date</span>
+                                <span class="field-type">DATE</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="销售日期">
+                        </div>
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">product_name</span>
+                                <span class="field-type">VARCHAR</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="产品名称">
+                        </div>
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">category</span>
+                                <span class="field-type">VARCHAR</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="产品类别">
+                        </div>
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">quantity</span>
+                                <span class="field-type">INTEGER</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="销售数量">
+                        </div>
+                        <div class="field-item">
+                            <div class="field-info">
+                                <span class="field-name">total_amount</span>
+                                <span class="field-type">DECIMAL</span>
+                            </div>
+                            <input type="text" class="field-description" placeholder="字段描述..." value="销售总金额（元）">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="ai-actions">
+                    <button class="ai-btn" id="ai-generate-btn">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        AI 自动生成
+                    </button>
+                    <button class="ai-btn secondary" id="ai-suggest-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        获取建议
+                    </button>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn secondary" id="modal-cancel-btn">取消</button>
+                    <button class="modal-btn primary" id="modal-save-btn">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills 编辑弹出框 -->
+    <div class="modal-overlay" id="skills-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-brain"></i>
+                    <span>编辑 Skills - AI 行为准则</span>
+                </div>
+                <button class="modal-close" id="skills-modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="skills-edit-intro">
+                    <i class="fas fa-info-circle"></i>
+                    <span>在这里定义 AI 分析数据时的行为准则、规则和注意事项，帮助 AI 更好地理解您的需求。</span>
+                </div>
+
+                <!-- 分析规则 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-check-circle"></i>
+                        分析规则
+                        <span class="label-hint">定义 AI 分析数据时的优先关注点和规则</span>
+                    </label>
+                    <textarea class="metadata-textarea" id="analysis-rules" placeholder="例如：
+- 优先关注销售额和增长率指标
+- 对比分析时以月度为单位
+- 重点关注前10名热销产品
+- 分析时考虑季节性因素"></textarea>
+                </div>
+
+                <!-- 注意事项 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        注意事项
+                        <span class="label-hint">提醒 AI 需要避免的问题和数据处理方式</span>
+                    </label>
+                    <textarea class="metadata-textarea" id="attention-notes" placeholder="例如：
+- 排除测试数据和异常值
+- 注意数据的时间范围一致性
+- 处理缺失值时先进行确认
+- 涉及金额时注意单位统一（元/万元）"></textarea>
+                </div>
+
+                <!-- 指令模板 -->
+                <div class="metadata-section">
+                    <label class="section-label">
+                        <i class="fas fa-lightbulb"></i>
+                        指令模板
+                        <span class="label-hint">常用分析指令模板，方便快速调用</span>
+                    </label>
+                    <div class="template-list">
+                        <div class="template-item">
+                            <div class="template-header">
+                                <span class="template-name">周报生成</span>
+                                <button class="template-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <textarea class="template-content" placeholder="指令内容...">请生成本周销售数据周报，包含：1）总体销售概况 2）TOP10产品排行 3）同比环比分析 4）异常数据提醒</textarea>
+                        </div>
+                        <div class="template-item">
+                            <div class="template-header">
+                                <span class="template-name">趋势分析</span>
+                                <button class="template-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <textarea class="template-content" placeholder="指令内容...">分析近3个月的销售趋势，识别增长/下降的主要原因，并预测下月走势</textarea>
+                        </div>
+                        <button class="add-template-btn">
+                            <i class="fas fa-plus"></i>
+                            添加新模板
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="ai-actions">
+                    <button class="ai-btn" id="skills-ai-generate">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        AI 优化规则
+                    </button>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn secondary" id="skills-modal-cancel">取消</button>
+                    <button class="modal-btn primary" id="skills-modal-save">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
